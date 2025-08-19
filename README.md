@@ -1,61 +1,192 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🎓 Application de Gestion d'Inscriptions à une Formation
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Une application web développée avec **Laravel 11** pour gérer les inscriptions à une formation. Ce projet permet de créer, visualiser, modifier et gérer les inscriptions avec un système de priorité et de filtrage avancé.
 
-## About Laravel
+## 🚀 Fonctionnalités
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### ✨ Gestion des Inscriptions
+- **Formulaire d'inscription** avec validation complète
+- **Listing dynamique** avec pagination (10 résultats par page)
+- **Modification et suppression** des inscriptions
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 🔍 Recherche et Filtrage
+- **Recherche en temps réel** par nom ou email
+- **Filtrage par statut** : Validée, En attente, Dossier incomplet, Annulée
+- **Bouton de réinitialisation** des filtres
+- **Conservation des filtres** lors de la navigation
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### ⭐ Système de Priorité
+- **Marquage prioritaire** via clic sur l'étoile (☆/★)
+- **Tri automatique** : inscriptions prioritaires en premier
+- **Indicateur visuel** avec style spécifique
 
-## Learning Laravel
+## 🛠️ Technologies Utilisées
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Backend** : Laravel 11, PHP 8.3
+- **Base de données** : SQLite
+- **Frontend** : Blade Templates, Vanilla JavaScript
+- **Styling** : CSS3
+- **Build** : Vite
+- **Police** : Google Fonts (Poppins)
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## 📋 Prérequis
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **PHP 8.3** ou supérieur avec extensions :
+  - `pdo_sqlite`
+  - `sqlite3`
+- **Composer** (gestionnaire de dépendances PHP)
+- **Node.js** et **npm** (pour la compilation des assets)
+- **Git** (pour cloner le projet)
 
-## Laravel Sponsors
+### Configuration PHP sous Windows
+Assurez-vous que les extensions SQLite sont activées dans votre `php.ini` :
+```ini
+extension=pdo_sqlite
+extension=sqlite3
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 🚀 Installation
 
-### Premium Partners
+### 1. Cloner le projet
+```cmd
+git clone https://github.com/Hiintz/ifortpsy-laravel-test.git
+cd ifortpsy-laravel-test
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 2. Installer les dépendances
+```cmd
+# Dépendances PHP
+composer install
 
-## Contributing
+# Dépendances Node.js
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Configuration
+```cmd
+# Copier le fichier d'environnement
+copy .env.example .env
 
-## Code of Conduct
+# Générer la clé d'application
+php artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. Base de données
+```cmd
+# Créer la base de données SQLite
+# CMD :
+copy NUL database\database.sqlite
+# PowerShell :
+New-Item -Path database\database.sqlite -ItemType File
 
-## Security Vulnerabilities
+# Exécuter les migrations
+php artisan migrate
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# [Optionnel] Peupler avec des données de test
+php artisan db:seed --class=InscriptionSeeder
+```
 
-## License
+### 5. Compilation des assets
+```cmd
+# Développement
+npm run dev
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Production
+npm run build
+```
+
+### 6. Lancer l'application
+```cmd
+php artisan serve
+```
+
+L'application sera accessible à l'adresse : `http://127.0.0.1:8000`
+
+## 📊 Structure de la Base de Données
+
+### Table `inscriptions`
+| Champ | Type | Description |
+|-------|------|-------------|
+| `id` | INTEGER | Clé primaire auto-incrémentée |
+| `nom` | VARCHAR(255) | Nom du participant |
+| `prenom` | VARCHAR(255) | Prénom du participant |
+| `email` | VARCHAR(255) | Email unique |
+| `telephone` | VARCHAR(20) | Numéro de téléphone |
+| `date_naissance` | DATE | Date de naissance |
+| `statut` | ENUM | Statut de l'inscription |
+| `est_prioritaire` | BOOLEAN | Marquage prioritaire |
+| `created_at` | TIMESTAMP | Date de création |
+| `updated_at` | TIMESTAMP | Date de modification |
+
+### Statuts disponibles
+- `validee` - Inscription validée 
+- `en-attente` - En attente de traitement 
+- `dossier-incomplet` - Dossier à compléter 
+- `annulee` - Inscription annulée 
+
+## 💻 Utilisation
+
+### Navigation principale
+- **Page d'accueil** : `/` → Formulaire d'inscription
+- **Liste des inscriptions** : `/listing` → Gestion complète
+
+### Fonctionnalités détaillées
+
+#### 📝 Création d'inscription
+1. Accéder au formulaire principal
+2. Remplir les champs obligatoires (nom, prénom, email)
+3. Validation automatique de l'email
+4. Soumission et redirection vers le listing
+
+#### 🔍 Recherche et filtrage
+1. Utiliser la barre de recherche pour nom/email
+2. Sélectionner un statut dans le menu déroulant
+3. Cliquer sur 🔄 pour réinitialiser
+
+#### ⭐ Gestion des priorités
+1. Cliquer sur l'étoile vide ☆ pour marquer comme prioritaire
+2. L'étoile devient pleine ★ et la ligne change de style
+3. Les inscriptions prioritaires remontent automatiquement
+
+#### ✏️ Modification
+1. Cliquer sur "Modifier" dans le listing
+2. Éditer les informations
+3. Cocher/décocher la priorité si nécessaire
+
+## 🧪 Données de Test
+
+Le projet inclut un seeder avec 27 inscriptions.
+
+Exécuter : `php artisan db:seed --class=InscriptionSeeder`
+
+## 📁 Structure du Projet
+
+### Structure du projet
+```
+app\
+├── Http\Controllers\
+│   └── InscriptionController.php
+├── Models\
+│   └── Inscription.php
+database\
+├── migrations\
+│   └── create_inscriptions_table.php
+├── seeders\
+│   └── InscriptionSeeder.php
+└── database.sqlite
+resources\
+├── css\
+│   └── style.css
+└── views\
+    ├── formulaire.blade.php
+    ├── listing.blade.php
+    └── inscription\
+        ├── edit.blade.php
+        └── show.blade.php
+routes\
+└── web.php
+```
+
+
+
+Ce projet a été développé dans le cadre d'un test technique. Les fonctionnalités principales sont complètes et fonctionnelles.
