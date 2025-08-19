@@ -1,0 +1,510 @@
+/* style.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --primary-color: #005A9C;
+    /* Bleu institutionnel */
+    --secondary-color: #E3E3E3;
+    --background-color: #F4F7FC;
+    --text-color: #333;
+    --white-color: #FFF;
+    --border-radius: 8px;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+    --status-validee: #28a745;
+    --status-en-attente: #ffc107;
+    --status-incomplet: #fd7e14;
+    --status-annulee: #dc3545;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: var(--white-color);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--secondary-color);
+    padding-bottom: 20px;
+}
+
+header h1 {
+    color: var(--primary-color);
+    margin: 0;
+}
+
+/* --- Style du Formulaire --- */
+.inscription-form .form-group {
+    margin-bottom: 20px;
+}
+
+.inscription-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.inscription-form input[type="text"],
+.inscription-form input[type="email"],
+.inscription-form input[type="tel"],
+.inscription-form input[type="date"],
+.inscription-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius);
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.inscription-form input:focus,
+.inscription-form select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.form-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+}
+
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    transition: opacity 0.3s;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+
+/* --- Style du Listing --- */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.toolbar .search-bar input,
+.toolbar .filters select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius);
+    min-width: 220px;
+}
+
+/* Styles pour les filtres */
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Bouton de réinitialisation des filtres */
+.btn-reset {
+    background: none;
+    border: 2px solid #ddd;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.2em;
+    color: #666;
+}
+
+.btn-reset:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--white-color);
+    transform: rotate(360deg);
+}
+
+.btn-reset:active {
+    transform: scale(0.95) rotate(360deg);
+}
+
+.listing-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--secondary-color);
+}
+
+thead {
+    background-color: #f8f9fa;
+}
+
+th {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+.badge {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--white-color);
+}
+
+.statut-validee .badge {
+    background-color: var(--status-validee);
+}
+
+.statut-en-attente .badge {
+    background-color: var(--status-en-attente);
+    color: #333;
+}
+
+.statut-dossier-incomplet .badge {
+    background-color: var(--status-incomplet);
+}
+
+.statut-annulee .badge {
+    background-color: var(--status-annulee);
+}
+
+.actions a {
+    color: var(--primary-color);
+    text-decoration: none;
+    margin-right: 15px;
+}
+
+.actions a:hover {
+    text-decoration: underline;
+}
+
+.priorite button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5em;
+    color: #ccc;
+}
+
+.priorite button.active {
+    color: var(--status-en-attente);
+}
+
+tr.prioritaire {
+    background-color: #fff8e1;
+    font-weight: 600;
+}
+
+/* Styles pour les erreurs de validation */
+.error {
+    color: var(--status-annulee);
+    font-size: 0.85em;
+    display: block;
+    margin-top: 5px;
+}
+
+.form-group input.error,
+.form-group select.error {
+    border-color: var(--status-annulee);
+}
+
+/* Styles pour la pagination */
+.pagination-container {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Styles personnalisés pour la pagination Laravel */
+.pagination-container nav {
+    display: flex;
+    justify-content: center;
+}
+
+.pagination-container .flex {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagination-container .flex-1 {
+    display: none;
+    /* Masquer le texte "Showing X to Y of Z results" */
+}
+
+.pagination-container a,
+.pagination-container span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    margin: 0 2px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    color: var(--text-color);
+    background-color: var(--white-color);
+    transition: all 0.3s ease;
+    min-width: 40px;
+    height: 40px;
+}
+
+.pagination-container a:hover {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border-color: var(--primary-color);
+}
+
+.pagination-container .relative span[aria-current="page"] {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border-color: var(--primary-color);
+    font-weight: 600;
+}
+
+.pagination-container .relative span[aria-disabled="true"] {
+    color: #ccc;
+    background-color: #f8f9fa;
+    border-color: #ddd;
+    cursor: not-allowed;
+}
+
+.pagination-container a[rel="prev"]::before {
+    content: "<";
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.pagination-container a[rel="next"]::before {
+    content: ">";
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+/* Masquer le texte par défaut des boutons prev/next */
+.pagination-container a[rel="prev"] svg,
+.pagination-container a[rel="next"] svg {
+    display: none;
+}
+
+/* Styles pour les alertes */
+.alert {
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: var(--border-radius);
+}
+
+.alert-success {
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+
+/* Styles pour la pagination personnalisée */
+.pagination-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagination-links {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pagination-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    color: var(--text-color);
+    background-color: var(--white-color);
+    transition: all 0.3s ease;
+    min-width: 40px;
+    height: 40px;
+    font-weight: 500;
+}
+
+.pagination-btn:hover:not(.disabled) {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border-color: var(--primary-color);
+}
+
+.pagination-btn.active {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border-color: var(--primary-color);
+    font-weight: 600;
+}
+
+.pagination-btn.disabled {
+    color: #ccc;
+    background-color: #f8f9fa;
+    border-color: #ddd;
+    cursor: not-allowed;
+}
+
+.pagination-info {
+    color: #666;
+    font-size: 0.9em;
+}
+
+/* Styles pour la modal de confirmation */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background-color: var(--white-color);
+    margin: 10% auto;
+    border-radius: var(--border-radius);
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.3s ease;
+}
+
+.modal-header {
+    padding: 20px 30px 10px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 1.3em;
+}
+
+.close {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close:hover,
+.close:focus {
+    color: var(--status-annulee);
+}
+
+.modal-body {
+    padding: 20px 30px;
+}
+
+.modal-body p {
+    margin: 0 0 15px 0;
+    line-height: 1.5;
+}
+
+.modal-body .warning {
+    color: var(--status-annulee);
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.modal-footer {
+    padding: 15px 30px 25px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+/* Animations pour la modal */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Style pour le lien de suppression */
+.delete-link {
+    color: var(--status-annulee) !important;
+}
+
+.delete-link:hover {
+    text-decoration: underline !important;
+}
